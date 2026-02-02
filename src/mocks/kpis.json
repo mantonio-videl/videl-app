@@ -1,0 +1,6 @@
+[
+  { "id": "1", "label": "Faturamento", "value": 128400, "trend": "up" },
+  { "id": "2", "label": "Simulações", "value": 342, "trend": "up" },
+  { "id": "3", "label": "Leads", "value": 87, "trend": "down" },
+  { "id": "4", "label": "Conversão", "value": 12.4, "trend": "up" }
+]

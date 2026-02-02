@@ -1,0 +1,9 @@
+Projeto App videl.
+
+Projeto em construção, com alguns bugs a serem corrigidos
+
+Para inicias o prjeto
+
+npx expo start
+
+copiar o endereço/copiar o codigo QR
