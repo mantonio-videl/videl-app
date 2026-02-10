@@ -1,13 +1,16 @@
+import { Dimensions, ScrollView } from 'react-native';
 import { useState } from 'react';
 import { View, StyleSheet, Image } from 'react-native';
 import { Text, TextInput, Button, Card } from 'react-native-paper';
 
 import { useAppDispatch } from '../hooks/useAppDispatch';
-import { login } from '../domain/auth/store/slice';
+import { loginSuccess } from '../domain/auth/store/slice';
+
 
 
 
 const logo = require('../assets/images/logo.png');
+const { width, height } = Dimensions.get('window');
 
 export function AuthScreen() {
   const [mode, setMode] = useState<'login' | 'register'>('login');
@@ -19,18 +22,22 @@ export function AuthScreen() {
   
 
   function handleLogin() {
+  console.log('LOGIN TENTADO:', email, password);
+
   if (email === 'teste@videl.com' && password === '123456') {
     setError('');
-    dispatch(login({}));
-
+    dispatch(loginSuccess());
   } else {
     setError('Email ou senha inválidos');
   }
 }
 
 
+
   return (
-    <View style={styles.container}>
+    <ScrollView
+  contentContainerStyle={styles.container}
+  keyboardShouldPersistTaps="handled">
       <Image
         source={logo}
         style={styles.logo}
@@ -70,7 +77,7 @@ export function AuthScreen() {
 
             <TextInput
               label="Email"
-              placeholder="teste@videl.com"
+              placeholder=""
               value={email}
               onChangeText={setEmail}
               left={<TextInput.Icon icon="email-outline" />}
@@ -81,7 +88,7 @@ export function AuthScreen() {
             <TextInput
               label="Senha"
               secureTextEntry
-              placeholder="123456"
+              placeholder=""
               value={password}
               onChangeText={setPassword}
               left={<TextInput.Icon icon="lock-outline" />}
@@ -164,7 +171,7 @@ export function AuthScreen() {
       <Text style={styles.footer}>
         © 2026 VIDEL Transportadora. Todos os direitos reservados.
       </Text>
-    </View>
+    </ScrollView>
   );
 }
 
@@ -177,11 +184,14 @@ const styles = StyleSheet.create({
     padding: 24
   },
   logo: {
-    width: 420,
-    height: 310,
-    marginBottom: 32
-  },
+  width: width * 0.7,
+  height: width * 0.5,
+  maxWidth: 320,
+  maxHeight: 220,
+  marginBottom: 24
+},
   card: {
+    backgroundColor: '#f1f5f9',
     width: '100%',
     maxWidth: 420,
     padding: 20,

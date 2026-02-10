@@ -21,11 +21,19 @@ const authSlice = createSlice({
   name: 'auth',
   initialState,
   reducers: {
-    logout(state) {
-      state.user = null;
-      state.isAuthenticated = false;
-    }
-  },
+  loginSuccess(state) {
+  state.user = {
+    id: 'usuario-teste',
+    name: 'Usuário Teste',
+    email: 'teste@videl.com'
+  };
+  state.isAuthenticated = true;
+},
+  logout(state) {
+    state.user = null;
+    state.isAuthenticated = false;
+  }
+},
   extraReducers: builder => {
     builder.addCase(login.fulfilled, (state, action) => {
       state.user = action.payload;
@@ -38,5 +46,5 @@ const authSlice = createSlice({
   }
 });
 
-export const { logout } = authSlice.actions;
+export const { loginSuccess, logout } = authSlice.actions;
 export default authSlice.reducer;

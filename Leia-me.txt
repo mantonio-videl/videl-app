@@ -4,6 +4,7 @@ Projeto em construção, com alguns bugs a serem corrigidos
 
 Para inicias o prjeto
 
+npm install
 npx expo start
 
 copiar o endereço/copiar o codigo QR
